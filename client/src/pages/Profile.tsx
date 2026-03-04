@@ -91,13 +91,35 @@ export default function Profile() {
               <ChevronRight className="w-5 h-5 text-slate-400" />
             </button>
 
-            <button className="w-full flex items-center p-4 hover:bg-slate-50 transition text-left">
+            <button className="w-full flex items-center p-4 border-b border-slate-50 hover:bg-slate-50 transition text-left">
               <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 mr-4">
                 <FileText className="w-5 h-5" />
               </div>
               <div className="flex-1">
                 <p className="font-medium text-slate-800">Insurance Documents</p>
                 <p className="text-xs text-muted-foreground">Tap to view</p>
+              </div>
+              <ChevronRight className="w-5 h-5 text-slate-400" />
+            </button>
+
+            <button className="w-full flex items-center p-4 border-b border-slate-50 hover:bg-slate-50 transition text-left">
+              <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 mr-4">
+                <FileText className="w-5 h-5" />
+              </div>
+              <div className="flex-1">
+                <p className="font-medium text-slate-800">Registration Certificate (RC)</p>
+                <p className="text-xs text-green-600 font-medium">Verified</p>
+              </div>
+              <ChevronRight className="w-5 h-5 text-slate-400" />
+            </button>
+
+            <button className="w-full flex items-center p-4 hover:bg-slate-50 transition text-left">
+              <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 mr-4">
+                <Shield className="w-5 h-5" />
+              </div>
+              <div className="flex-1">
+                <p className="font-medium text-slate-800">Vehicle Permit</p>
+                <p className="text-xs text-muted-foreground">National Permit Valid</p>
               </div>
               <ChevronRight className="w-5 h-5 text-slate-400" />
             </button>
