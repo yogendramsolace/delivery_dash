@@ -58,8 +58,8 @@ export default function Dashboard() {
           <h1 className="text-2xl font-bold">Dashboard</h1>
           <div className="relative">
             <Avatar className="w-12 h-12 border-2 border-white/20">
-              <AvatarImage src="https://i.pravatar.cc/150?u=driver" />
-              <AvatarFallback className="bg-primary-foreground text-primary">JD</AvatarFallback>
+              <AvatarImage src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=400&h=400&fit=crop" />
+              <AvatarFallback className="bg-primary-foreground text-primary">J</AvatarFallback>
             </Avatar>
             <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-400 border-2 border-primary rounded-full"></div>
           </div>
@@ -70,7 +70,7 @@ export default function Dashboard() {
             <div className="flex justify-between items-start mb-2">
               <div>
                 <p className="text-white/80 text-sm">Welcome back,</p>
-                <h2 className="text-xl font-bold">John Doe</h2>
+                <h2 className="text-xl font-bold">John</h2>
               </div>
               <Badge variant="outline" className="bg-white/20 text-white border-none">Active</Badge>
             </div>

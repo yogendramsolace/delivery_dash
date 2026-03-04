@@ -17,15 +17,15 @@ export default function Profile() {
       <div className="bg-white px-6 pt-8 pb-6 shadow-sm flex flex-col items-center border-b border-slate-100">
         <div className="relative mb-4">
           <Avatar className="w-24 h-24 border-4 border-white shadow-lg">
-            <AvatarImage src="https://i.pravatar.cc/150?u=driver" />
-            <AvatarFallback className="bg-primary text-primary-foreground text-2xl">JD</AvatarFallback>
+            <AvatarImage src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=400&h=400&fit=crop" />
+            <AvatarFallback className="bg-primary text-primary-foreground text-2xl">J</AvatarFallback>
           </Avatar>
           <button className="absolute bottom-0 right-0 bg-primary text-white p-2 rounded-full shadow-md hover:bg-primary/90 transition">
             <Settings className="w-4 h-4" />
           </button>
         </div>
         
-        <h1 className="text-2xl font-bold text-slate-900">John Doe</h1>
+        <h1 className="text-2xl font-bold text-slate-900">John</h1>
         <p className="text-muted-foreground font-medium">Senior Driver</p>
         
         <div className="flex gap-2 mt-4">
@@ -57,7 +57,7 @@ export default function Profile() {
               </div>
               <div className="flex-1">
                 <p className="text-xs text-muted-foreground">Email Address</p>
-                <p className="font-medium text-slate-800">john.doe@drivertrack.com</p>
+                <p className="font-medium text-slate-800">john@drivertrack.com</p>
               </div>
             </div>
           </CardContent>

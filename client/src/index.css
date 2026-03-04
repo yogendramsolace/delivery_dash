@@ -107,7 +107,7 @@
   
   /* Mobile mock container utilities */
   .mobile-container {
-    @apply max-w-md mx-auto min-h-screen bg-background shadow-xl relative overflow-hidden flex flex-col sm:my-8 sm:h-[844px] sm:min-h-[844px] sm:rounded-3xl sm:border-[8px] sm:border-gray-900;
+    @apply max-w-[360px] mx-auto min-h-[640px] bg-background shadow-xl relative overflow-hidden flex flex-col sm:my-8 sm:h-[640px] sm:min-h-[640px] sm:rounded-3xl sm:border-[8px] sm:border-gray-900;
   }
   
   .mobile-content {
