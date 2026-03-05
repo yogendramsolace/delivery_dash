@@ -116,30 +116,23 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      {/* Main Content Area */}
-      <div className="flex-1 px-4 mt-8">
-        {!isOnline ? (
-          <div className="bg-white rounded-3xl p-10 text-center border border-slate-100 shadow-sm flex flex-col items-center justify-center min-h-[300px] animate-in zoom-in-95 duration-500">
-            <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-6">
-              <div className="w-12 h-12 bg-slate-200 rounded-full"></div>
-            </div>
-            <h3 className="text-slate-900 font-bold text-lg mb-2">You're Offline</h3>
-            <p className="text-slate-500 text-sm leading-relaxed max-w-[200px]">Toggle the switch above to go online and start your shift.</p>
-          </div>
-        ) : (
-          <div className="bg-white rounded-3xl p-10 text-center border border-slate-100 shadow-sm flex flex-col items-center justify-center min-h-[300px] animate-in zoom-in-95 duration-500">
-            <div className="w-20 h-20 bg-primary/5 rounded-full flex items-center justify-center mb-6">
-              <div className="w-12 h-12 bg-primary/10 rounded-full animate-ping opacity-20"></div>
-              <div className="w-3 h-3 bg-primary rounded-full absolute"></div>
-            </div>
-            <h3 className="text-slate-900 font-bold text-lg mb-2">Finding Deliveries</h3>
-            <p className="text-slate-500 text-sm leading-relaxed max-w-[200px]">We're looking for new delivery assignments near you.</p>
+      {/* Deliveries List */}
+      <div className={cn(
+        "px-4 -mt-6 transition-opacity duration-300",
+        !isOnline && "opacity-50 pointer-events-none select-none"
+      )}>
+        <div className="flex justify-between items-end mb-4 px-2">
+          <h3 className="font-bold text-slate-800 text-lg">Today's Deliveries</h3>
+          <span className="text-primary text-sm font-medium">3 Total</span>
+        </div>
+
+        {!isOnline && (
+          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 text-center border border-dashed border-slate-300 mb-4">
+            <p className="text-slate-500 font-medium italic">Go online to start receiving and managing deliveries</p>
           </div>
         )}
-      </div>
-    </div>
-  );
-}
+
+        <div className="space-y-4">
           {MOCK_DELIVERIES.map((delivery) => (
             <Card 
               key={delivery.id} 
