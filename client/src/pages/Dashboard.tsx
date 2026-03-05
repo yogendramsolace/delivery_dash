@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { useLocation } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { MapPin, Navigation, Clock, ChevronRight } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { cn } from "@/lib/utils";
 
 // Mock Data
 export const MOCK_DELIVERIES = [
@@ -40,6 +43,7 @@ export const MOCK_DELIVERIES = [
 
 export default function Dashboard() {
   const [, setLocation] = useLocation();
+  const [isOnline, setIsOnline] = useState(true);
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -53,26 +57,53 @@ export default function Dashboard() {
   return (
     <div className="flex flex-col min-h-full bg-slate-50 pb-6 animate-in fade-in duration-300">
       {/* Header / Profile Card */}
-      <div className="bg-primary px-6 pt-6 pb-12 rounded-b-[2rem] shadow-sm text-white">
+      <div className={cn(
+        "px-6 pt-6 pb-12 rounded-b-[2rem] shadow-sm text-white transition-colors duration-500",
+        isOnline ? "bg-primary" : "bg-slate-800"
+      )}>
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold">Dashboard</h1>
-          <div className="relative">
-            <Avatar className="w-12 h-12 border-2 border-white/20">
-              <AvatarImage src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=400&h=400&fit=crop" />
-              <AvatarFallback className="bg-primary-foreground text-primary">J</AvatarFallback>
-            </Avatar>
-            <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-400 border-2 border-primary rounded-full"></div>
+          <div className="flex flex-col">
+            <h1 className="text-2xl font-bold">Dashboard</h1>
+            <div className="flex items-center gap-2 mt-1">
+              <div className={cn(
+                "w-2 h-2 rounded-full animate-pulse",
+                isOnline ? "bg-green-400" : "bg-slate-400"
+              )}></div>
+              <span className="text-xs font-medium text-white/80">
+                {isOnline ? "You're Online" : "You're Offline"}
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="flex flex-col items-end">
+              <Switch 
+                checked={isOnline} 
+                onCheckedChange={setIsOnline}
+                className="data-[state=checked]:bg-green-500"
+              />
+            </div>
+            <div className="relative">
+              <Avatar className="w-12 h-12 border-2 border-white/20">
+                <AvatarImage src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=400&h=400&fit=crop" />
+                <AvatarFallback className="bg-primary-foreground text-primary">J</AvatarFallback>
+              </Avatar>
+            </div>
           </div>
         </div>
         
-        <Card className="bg-white/10 border-none text-white shadow-none backdrop-blur-sm">
+        <Card className="bg-white/10 border-none text-white shadow-none backdrop-blur-md">
           <CardContent className="p-4">
             <div className="flex justify-between items-start mb-2">
               <div>
                 <p className="text-white/80 text-sm">Welcome back,</p>
                 <h2 className="text-xl font-bold">John</h2>
               </div>
-              <Badge variant="outline" className="bg-white/20 text-white border-none">Active</Badge>
+              <Badge variant="outline" className={cn(
+                "border-none",
+                isOnline ? "bg-white/20 text-white" : "bg-slate-700 text-slate-300"
+              )}>
+                {isOnline ? "Active" : "Away"}
+              </Badge>
             </div>
             <div className="grid grid-cols-2 gap-4 mt-4 text-sm">
               <div>
@@ -89,11 +120,20 @@ export default function Dashboard() {
       </div>
 
       {/* Deliveries List */}
-      <div className="px-4 -mt-6">
+      <div className={cn(
+        "px-4 -mt-6 transition-opacity duration-300",
+        !isOnline && "opacity-50 pointer-events-none select-none"
+      )}>
         <div className="flex justify-between items-end mb-4 px-2">
           <h3 className="font-bold text-slate-800 text-lg">Today's Deliveries</h3>
           <span className="text-primary text-sm font-medium">3 Total</span>
         </div>
+
+        {!isOnline && (
+          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 text-center border border-dashed border-slate-300 mb-4">
+            <p className="text-slate-500 font-medium italic">Go online to start receiving and managing deliveries</p>
+          </div>
+        )}
 
         <div className="space-y-4">
           {MOCK_DELIVERIES.map((delivery) => (
