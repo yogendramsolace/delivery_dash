@@ -76,12 +76,16 @@ export default function DeliveryDetail() {
                 <div className="absolute -left-8 top-0.5 w-4 h-4 rounded-full bg-slate-100 border-2 border-slate-400 shadow-sm z-10 flex items-center justify-center">
                   <Home className="w-2.5 h-2.5 text-slate-600" />
                 </div>
-                <div className="flex justify-between items-start gap-4">
-                  <div className="flex-1">
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Depot</p>
-                    <p className="text-sm font-medium text-slate-800 leading-snug truncate">Main Logistics Center</p>
+                <div className="flex flex-col gap-2">
+                  <div className="flex justify-between items-start gap-2">
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Depot</p>
+                      <p className="text-sm font-medium text-slate-800 leading-snug truncate">Main Logistics Center</p>
+                    </div>
                   </div>
-                  <Button size="sm" variant="outline" className="h-7 text-[10px] rounded-lg border-slate-200 px-2 shrink-0">Arrive</Button>
+                  <div className="flex gap-2">
+                    <Button size="sm" variant="outline" className="h-8 text-[10px] rounded-lg border-slate-200 px-3 flex-1">Arrive</Button>
+                  </div>
                 </div>
               </div>
 
@@ -90,14 +94,16 @@ export default function DeliveryDetail() {
                 <div className="absolute -left-8 top-0.5 w-4 h-4 rounded-full bg-blue-100 border-2 border-blue-500 shadow-sm z-10 flex items-center justify-center">
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
                 </div>
-                <div className="flex justify-between items-start gap-4">
-                  <div className="flex-1">
-                    <p className="text-[10px] font-bold text-blue-600 uppercase tracking-wider mb-1">Pickup</p>
-                    <p className="text-sm font-medium text-slate-800 leading-snug truncate">{delivery.pickup}</p>
+                <div className="flex flex-col gap-2">
+                  <div className="flex justify-between items-start gap-2">
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[10px] font-bold text-blue-600 uppercase tracking-wider mb-1">Pickup</p>
+                      <p className="text-sm font-medium text-slate-800 leading-snug truncate">{delivery.pickup}</p>
+                    </div>
                   </div>
-                  <div className="flex gap-1 shrink-0">
-                    <Button size="sm" variant="outline" className="h-7 text-[10px] rounded-lg border-blue-200 text-blue-600 px-2">Arrive</Button>
-                    <Button size="sm" variant="outline" className="h-7 text-[10px] rounded-lg border-blue-200 text-blue-600 px-2">Depart</Button>
+                  <div className="flex gap-2">
+                    <Button size="sm" variant="outline" className="h-8 text-[10px] rounded-lg border-blue-200 text-blue-600 px-3 flex-1">Arrive</Button>
+                    <Button size="sm" variant="outline" className="h-8 text-[10px] rounded-lg border-blue-200 text-blue-600 px-3 flex-1">Depart</Button>
                   </div>
                 </div>
               </div>
@@ -107,14 +113,16 @@ export default function DeliveryDetail() {
                 <div className="absolute -left-8 top-0.5 w-4 h-4 rounded-full bg-primary/20 border-2 border-primary shadow-sm z-10 flex items-center justify-center">
                   <MapPin className="w-2.5 h-2.5 text-primary" />
                 </div>
-                <div className="flex justify-between items-start gap-4">
-                  <div className="flex-1">
-                    <p className="text-[10px] font-bold text-primary uppercase tracking-wider mb-1">Drop-off</p>
-                    <p className="text-sm font-medium text-slate-800 leading-snug truncate">{delivery.dropoff}</p>
+                <div className="flex flex-col gap-2">
+                  <div className="flex justify-between items-start gap-2">
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[10px] font-bold text-primary uppercase tracking-wider mb-1">Drop-off</p>
+                      <p className="text-sm font-medium text-slate-800 leading-snug truncate">{delivery.dropoff}</p>
+                    </div>
                   </div>
-                  <div className="flex gap-1 shrink-0">
-                    <Button size="sm" variant="outline" className="h-7 text-[10px] rounded-lg border-primary/30 text-primary px-2">Arrive</Button>
-                    <Button size="sm" variant="outline" className="h-7 text-[10px] rounded-lg border-primary/30 text-primary px-2">End</Button>
+                  <div className="flex gap-2">
+                    <Button size="sm" variant="outline" className="h-8 text-[10px] rounded-lg border-primary/30 text-primary px-3 flex-1">Arrive</Button>
+                    <Button size="sm" variant="outline" className="h-8 text-[10px] rounded-lg border-primary/30 text-primary px-3 flex-1">End</Button>
                   </div>
                 </div>
               </div>
